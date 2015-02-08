@@ -6,30 +6,20 @@ This project was undertaken by Romil and Naman to develop a placement software a
 
 Key features
 
-1) 
-2) 
-3) 
-
 ##Installation instructions ##
 
-For this u need to clone our directory , a clone link or a download link would be there at the top right corner in the overview section. 
+Clone the repo.
+Install python and pip using https://pip.pypa.io/en/latest/installing.html.
+Install all the package requirements using
+   pip install -r requirements.txt
 
-After doing this all our project files would be cloned in your current working directory.
+The Project uses postgresql (previously mysql), set it up using https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-django-with-postgres-nginx-and-gunicorn 
+For any doubt feel free to contact me. 
+   
+    python manage.py syncdb && python manage.py migrate
 
-Now u also need to install pip on your system this can be done by following commands 
-
-    sudo apt-get install pip
-    
-We have used Google+ for authentication. To install all the requisite packages use this command iniside the project directory.
-
-    pip install -r requirements.txt
-
-Now you have everything installed on your sysytem , to run our project you need to follow these commands in your project directory
-        
-       python manage.py syncdb
-
-Go on and create an admin account and remember its login details and run our project on your local machine by typing 
+Note down the admin credentials and access the admin side by visiting '/batcave'. Run the server using:
     
        python manage.py runserver
 
-The site get hosted on your local machine go on and open the link shown in your terminal on a browser window.
+Visit localhost:8000 or localhost:8000/batcave (to access the admin side) on your favorite browser.
