@@ -1,7 +1,7 @@
 Welcome to the JobPort wiki!
 
 ##Name - JobPort##
-##version number - 0.3##
+##version number - 2.0##
 This project was undertaken by Romil and Naman to develop a placement software at IIIT - Delhi.
 
 Key features
@@ -17,6 +17,10 @@ The Project uses postgresql (previously mysql), set it up using https://www.digi
 For any doubt feel free to contact me. 
    
     python manage.py syncdb && python manage.py migrate
+
+Collect all the static files by running
+
+    python manage.py collectstatic
 
 Note down the admin credentials and access the admin side by visiting '/batcave'. Run the server using:
     
