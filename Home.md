@@ -48,10 +48,10 @@ The application also implements search using Whoosh. To update the indices, I ha
 To setup search features, 
 
 First do, 
-       python manage.py build_index
+       `python manage.py build_index`
 
 Add this to your crontab to update your indices after every 5 minutes.
-       5 * * * * cd ~/placement/placement/ && python manage.py update_index
+       `5 * * * * cd ~/placement/placement/ && python manage.py update_index`
 
 
 
