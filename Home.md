@@ -1,7 +1,7 @@
 Welcome to the JobPort wiki!
 
 ##Name - JobPort##
-##version number - 2.0##
+##version number - 2.1##
 This project was undertaken by Romil and Naman to develop placement software at IIIT - Delhi.
 
 Key features
