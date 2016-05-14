@@ -20,38 +20,26 @@ Key features
 
 ##Installation instructions ##
 
-Clone the repo.
-Install python and pip using https://pip.pypa.io/en/latest/installing.html.
-Install all the package requirements using
-   pip install -r requirements.txt
+For any doubt feel free to contact me.
 
-The Project uses postgresql (previously mysql), set it up using https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-django-with-postgres-nginx-and-gunicorn 
-For any doubt feel free to contact me. 
-   
-    python manage.py syncdb && python manage.py migrate
+1. Clone the repo.
+2. Install python and pip using https://pip.pypa.io/en/latest/installing.html.
+3. Install all the package requirements using `pip install -r requirements.txt`.
+4. The project uses PostgreSQL (previously mySQL) or SQLite3 as the database. You need to GRANT sufficient privileges for the user defined in settings.py.
+5. Create a database and initial migrations using `python manage.py syncdb && python manage.py migrate` Note: Remember the superuser credentials that you may have entered after creating first migration.
+6. Collect all the static files in `jobport/placement` direct by running `python manage.py collectstatic`.
+7. Run the server using `python manage.py runserver`. Log in to the admin side by visiting 'localhost:8000/batcave'. 
+9. After login, create two groups - 'admin' and 'student' and change the group of the user that you have just logged in with. 
 
-Collect all the static files by running
+NOTE: You would need to add groups (for users) in the admin side, to be able to access personalized admin interface. To do that simply add two groups named "student" and "admin" (give all the admin rights to this group) and yourself in the admin group. Now go to "localhost:8000", you'll be able to see your personal admin interface.
 
-    python manage.py collectstatic
+- To setup the server, I have used nginx + uwsgi. The uwsgi_params can be found in the repository. You can use the default Django server as well. 
 
-Note down the admin credentials and access the admin side by visiting '/batcave'. Run the server using:
-    
-       python manage.py runserver
+NOTE: Change DEBUG = False and uncomment ALLOWED_HOSTS in the settings.py when running on a production server. 
 
-Visit localhost:8000 or localhost:8000/batcave (to access the admin side) on your favorite browser.
+The application also implements search using Whoosh. To update the indices, run a cron job after every X minutes (X = 5 on jobport.iiitd.edu.in, but you can reduce that after all the students have signed up on JobPort).
 
-You would need to add groups (for users) in the admin side, to be able to acess personalized admin interface. To do that simply add two groups named "student" and "admin" (give all the admin rights to this group) and yourself in the admin group. Now go to "/", you'll be able to see your personal admin interface.
-
-To setup the server, I have used nginx + uwsgi. The uwsgi_params can be found on the repo. You can use whatever you wish, but uwsgi (mod_wsgi or with nginx) is suggested.
-
-The application also implements search using Whoosh. To update the indices, I have ran a cron job after every 5 minutes (but you can reduce that after all the students have signed up on JobPort).
 To setup search features, 
-
-First do, 
-       `python manage.py build_index`
-
-Add this to your crontab to update your indices after every 5 minutes.
-       `5 * * * * cd ~/placement/placement/ && python manage.py update_index`
-
-
-
+1. First run`python manage.py build_index`
+2. Add this to your crontab to update your indices after every 5 minutes.
+       `5 * * * * cd ~/jobport/placement/ && python manage.py update_index`
